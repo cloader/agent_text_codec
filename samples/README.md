@@ -21,4 +21,21 @@
 
 《西游记》的原文保留 CRLF，共 2,263,209 B。旧仓库中一份同名 TXT 的换行被转成 LF，少了 27,170 B。这里统一使用与各版归档解压结果一致的原始字节，旧文件仍可在[历史提交](https://github.com/cloader/agent_text_codec/blob/6e27af4d62a5c0d6f5daf10fd5e1bb62a89125b2/samples/journey_to_the_west_pg23962.txt)中查看。
 
-[公开原文 SHA-256](manifest.json) · [实验方法与数据](../experiments/) · [项目首页](../)
+## 百兆语料
+
+| 语料 | 测试文件 | 原文 B | 记录数 | 固定版本下载 |
+|---|---|---:|---:|---|
+| 体育新闻 | `news_sports.txt` | 115,345,481 | 38,635 | [THUCNews · JSONL](https://huggingface.co/datasets/Tongjilibo/THUCNews/resolve/ae77e363396e90b54cdaa9eafdbc5e102a3d4019/%E4%BD%93%E8%82%B2.jsonl) |
+| 科技新闻 | `news_tech.txt` | 115,346,414 | 61,953 | [THUCNews · JSONL](https://huggingface.co/datasets/Tongjilibo/THUCNews/resolve/ae77e363396e90b54cdaa9eafdbc5e102a3d4019/%E7%A7%91%E6%8A%80.jsonl) |
+| 中文维基 | `wiki_zh.txt` | 115,344,001 | 129,232 | [中文维基百科 · Parquet](https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.zh/train-00002-of-00006.parquet) |
+| **合计** | | **346,035,896** | **229,820** | |
+
+表中大小是提取后用于测试的 TXT 字节数。下载链接指向上游数据文件。仓库不分发这三份 TXT 或其可逆归档。
+
+1. 按源文件顺序读取记录。两份新闻取 JSONL 的 `content` 字段，中文维基取 Parquet 的 `text` 列。
+2. 跳过非字符串、空字符串和仅含空白的记录。其余文本原样保留，每条末尾追加两个 LF，按 UTF-8 写入对应的 TXT 文件。
+3. 每份文件独立累计，写完一条记录后首次达到或超过 110 MiB 即停止。保留最后一条完整记录，核对上表中的记录数与字节数。
+
+[查看三份百兆语料的完整压缩率对比](../README.md#百兆语料对比)
+
+[11 份随仓库提供的原文 SHA-256](manifest.json) · [实验方法与数据](../experiments/) · [项目首页](../)
