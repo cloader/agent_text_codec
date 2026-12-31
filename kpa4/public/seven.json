@@ -1,0 +1,816 @@
+[
+  {
+    "file": "hongloumeng_pg24264.txt",
+    "original_bytes": 2663455,
+    "sha256": "ff1526996bf4b81807651921a85e5c1c0f1d1d123c9fa4553057ba6a3ec72011",
+    "algorithm": "7z-ultra",
+    "compressed_bytes": 892826,
+    "archive_sha256": "6a785f5e4b074101bf3255d666bd6730ba0c6521baa4d3a9330f53e5670f7507",
+    "verified": true,
+    "encode_seconds": 1.5921,
+    "decode_seconds": 0.0587,
+    "encode_rss_kib": 37160,
+    "decode_rss_kib": 13696,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:3m",
+      "Method = LZMA2:3m"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "hongloumeng_pg24264.txt",
+    "original_bytes": 2663455,
+    "sha256": "ff1526996bf4b81807651921a85e5c1c0f1d1d123c9fa4553057ba6a3ec72011",
+    "algorithm": "7z-maxfb",
+    "compressed_bytes": 892782,
+    "archive_sha256": "38a58031d7e58758033c4cc6e8858525a595d07456c9c5f57346cad5bbff1c6a",
+    "verified": true,
+    "encode_seconds": 1.442,
+    "decode_seconds": 0.0468,
+    "encode_rss_kib": 37148,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=LZMA2:d=128m:fb=273:mf=bt4:mc=1000",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:3m",
+      "Method = LZMA2:3m"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "hongloumeng_pg24264.txt",
+    "original_bytes": 2663455,
+    "sha256": "ff1526996bf4b81807651921a85e5c1c0f1d1d123c9fa4553057ba6a3ec72011",
+    "algorithm": "7z-ppmd",
+    "compressed_bytes": 737537,
+    "archive_sha256": "2d38a79144afab39a8866d136c311f679bc03e03a75d1457c14f3c4057b41a79",
+    "verified": true,
+    "encode_seconds": 0.6143,
+    "decode_seconds": 0.4557,
+    "encode_rss_kib": 62756,
+    "decode_rss_kib": 61776,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=PPMd:o=16:mem=1024m",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = PPMD",
+      "Method = PPMD:o16:mem26"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "sanguo_pg23950.txt",
+    "original_bytes": 1863656,
+    "sha256": "ed422e10c16c19af7ca7b09ca0320012e60776b3d7cb054769b8f7d9a19aea7d",
+    "algorithm": "7z-ultra",
+    "compressed_bytes": 634807,
+    "archive_sha256": "8416767d1cadb18f002ded6c343f16d6d668dd13b382eaf315d80efa8f836b18",
+    "verified": true,
+    "encode_seconds": 0.9335,
+    "decode_seconds": 0.0508,
+    "encode_rss_kib": 24740,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:21",
+      "Method = LZMA2:21"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "sanguo_pg23950.txt",
+    "original_bytes": 1863656,
+    "sha256": "ed422e10c16c19af7ca7b09ca0320012e60776b3d7cb054769b8f7d9a19aea7d",
+    "algorithm": "7z-maxfb",
+    "compressed_bytes": 634808,
+    "archive_sha256": "4e73cb8b0cc4dd752e0757984c0e80907546befcf8261b8cd27c4e01f44251e8",
+    "verified": true,
+    "encode_seconds": 0.9494,
+    "decode_seconds": 0.044,
+    "encode_rss_kib": 24868,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=LZMA2:d=128m:fb=273:mf=bt4:mc=1000",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:21",
+      "Method = LZMA2:21"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "sanguo_pg23950.txt",
+    "original_bytes": 1863656,
+    "sha256": "ed422e10c16c19af7ca7b09ca0320012e60776b3d7cb054769b8f7d9a19aea7d",
+    "algorithm": "7z-ppmd",
+    "compressed_bytes": 547526,
+    "archive_sha256": "8286a3f3787e827e65121487e61f4bab31df76261e3b30d50b87cfa50d9ab1fc",
+    "verified": true,
+    "encode_seconds": 0.3801,
+    "decode_seconds": 0.3327,
+    "encode_rss_kib": 37964,
+    "decode_rss_kib": 36880,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=PPMd:o=16:mem=1024m",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = PPMD",
+      "Method = PPMD:o16:mem25"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "shuihu_pg23863.txt",
+    "original_bytes": 1632003,
+    "sha256": "9d5b723b57f462545d412593870e7f48157829777b9329350a29bc44fd654789",
+    "algorithm": "7z-ultra",
+    "compressed_bytes": 525126,
+    "archive_sha256": "9b327aaee4b2fed211d2f2754b7f38e5f8dd774c398645932a073a0db6e19801",
+    "verified": true,
+    "encode_seconds": 0.876,
+    "decode_seconds": 0.0395,
+    "encode_rss_kib": 22956,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:21",
+      "Method = LZMA2:21"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "shuihu_pg23863.txt",
+    "original_bytes": 1632003,
+    "sha256": "9d5b723b57f462545d412593870e7f48157829777b9329350a29bc44fd654789",
+    "algorithm": "7z-maxfb",
+    "compressed_bytes": 525135,
+    "archive_sha256": "068432ca8e4f60ca8b6a857d837f515601c2dcfcc7612d8a26d71e6a82667d51",
+    "verified": true,
+    "encode_seconds": 0.8005,
+    "decode_seconds": 0.0349,
+    "encode_rss_kib": 22820,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=LZMA2:d=128m:fb=273:mf=bt4:mc=1000",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:21",
+      "Method = LZMA2:21"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "shuihu_pg23863.txt",
+    "original_bytes": 1632003,
+    "sha256": "9d5b723b57f462545d412593870e7f48157829777b9329350a29bc44fd654789",
+    "algorithm": "7z-ppmd",
+    "compressed_bytes": 453406,
+    "archive_sha256": "73556cb24bea8bd54da7904c08927c9d8bde5e89f98644d0f0ab7ee5a7c79428",
+    "verified": true,
+    "encode_seconds": 0.3192,
+    "decode_seconds": 0.3226,
+    "encode_rss_kib": 37792,
+    "decode_rss_kib": 36904,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=PPMd:o=16:mem=1024m",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = PPMD",
+      "Method = PPMD:o16:mem25"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "liaozhai_pg51828.txt",
+    "original_bytes": 1473883,
+    "sha256": "25b6e83de91e0a41a6792d041e462f7c8e9cca062451af1215daee2927f067b8",
+    "algorithm": "7z-ultra",
+    "compressed_bytes": 585693,
+    "archive_sha256": "a6eed37f53321f632fc468feca495064b7f469b24c145c6c5733f485bbcb5949",
+    "verified": true,
+    "encode_seconds": 0.5074,
+    "decode_seconds": 0.036,
+    "encode_rss_kib": 22292,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:1536k",
+      "Method = LZMA2:1536k"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "liaozhai_pg51828.txt",
+    "original_bytes": 1473883,
+    "sha256": "25b6e83de91e0a41a6792d041e462f7c8e9cca062451af1215daee2927f067b8",
+    "algorithm": "7z-maxfb",
+    "compressed_bytes": 585695,
+    "archive_sha256": "a7635e72bbd6beeaa62f5e616ab0ac05f9b31716faf81a2e20d60c71d26d0ee6",
+    "verified": true,
+    "encode_seconds": 0.7614,
+    "decode_seconds": 0.0268,
+    "encode_rss_kib": 22304,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=LZMA2:d=128m:fb=273:mf=bt4:mc=1000",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:1536k",
+      "Method = LZMA2:1536k"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "liaozhai_pg51828.txt",
+    "original_bytes": 1473883,
+    "sha256": "25b6e83de91e0a41a6792d041e462f7c8e9cca062451af1215daee2927f067b8",
+    "algorithm": "7z-ppmd",
+    "compressed_bytes": 490659,
+    "archive_sha256": "6f5b3cd7b9140608a79bfb44f1c0d61f6b036d5614ae71be1000b413a202e81e",
+    "verified": true,
+    "encode_seconds": 0.2442,
+    "decode_seconds": 0.3793,
+    "encode_rss_kib": 35796,
+    "decode_rss_kib": 34908,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=PPMd:o=16:mem=1024m",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = PPMD",
+      "Method = PPMD:o16:mem25"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "rulin_pg24032.txt",
+    "original_bytes": 853632,
+    "sha256": "98a08c88b154cfef2e6a4436f124b1e29254839c04cf0bc4538ce1fc87610393",
+    "algorithm": "7z-ultra",
+    "compressed_bytes": 271594,
+    "archive_sha256": "5c75a344696a3bdc4072a03b21035aa91250b954e8a2766c0d4c763a1a197f19",
+    "verified": true,
+    "encode_seconds": 0.2586,
+    "decode_seconds": 0.0162,
+    "encode_rss_kib": 14868,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:20",
+      "Method = LZMA2:20"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "rulin_pg24032.txt",
+    "original_bytes": 853632,
+    "sha256": "98a08c88b154cfef2e6a4436f124b1e29254839c04cf0bc4538ce1fc87610393",
+    "algorithm": "7z-maxfb",
+    "compressed_bytes": 271591,
+    "archive_sha256": "31c483da35644daee3171df69f08dad58a278acbb1093d6171381bb3d1005cec",
+    "verified": true,
+    "encode_seconds": 0.4169,
+    "decode_seconds": 0.024,
+    "encode_rss_kib": 14952,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=LZMA2:d=128m:fb=273:mf=bt4:mc=1000",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:20",
+      "Method = LZMA2:20"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "rulin_pg24032.txt",
+    "original_bytes": 853632,
+    "sha256": "98a08c88b154cfef2e6a4436f124b1e29254839c04cf0bc4538ce1fc87610393",
+    "algorithm": "7z-ppmd",
+    "compressed_bytes": 238638,
+    "archive_sha256": "31b8f6256da729c5a7b414f0673deafadae6bf1c20bde0fdbf53d943a0914b7e",
+    "verified": true,
+    "encode_seconds": 0.1776,
+    "decode_seconds": 0.1321,
+    "encode_rss_kib": 20976,
+    "decode_rss_kib": 20324,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=PPMd:o=16:mem=1024m",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = PPMD",
+      "Method = PPMD:o16:mem24"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "shiji_pg24226.txt",
+    "original_bytes": 1977089,
+    "sha256": "cbec9346843e2f7bb9eb548dd9f708597e3d9684bbab1037cb9c2dbea88754ed",
+    "algorithm": "7z-ultra",
+    "compressed_bytes": 666124,
+    "archive_sha256": "ea55589009fd5a5a34332f149bbf981dec88b71bc73f2083e3d4df5f1abbe35a",
+    "verified": true,
+    "encode_seconds": 0.7878,
+    "decode_seconds": 0.0488,
+    "encode_rss_kib": 26532,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:21",
+      "Method = LZMA2:21"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "shiji_pg24226.txt",
+    "original_bytes": 1977089,
+    "sha256": "cbec9346843e2f7bb9eb548dd9f708597e3d9684bbab1037cb9c2dbea88754ed",
+    "algorithm": "7z-maxfb",
+    "compressed_bytes": 666092,
+    "archive_sha256": "54454c3c6576d68ee59b8e4225769bb258605a2feb3c735a5176522935c58954",
+    "verified": true,
+    "encode_seconds": 1.0476,
+    "decode_seconds": 0.0393,
+    "encode_rss_kib": 26408,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=LZMA2:d=128m:fb=273:mf=bt4:mc=1000",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:21",
+      "Method = LZMA2:21"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "shiji_pg24226.txt",
+    "original_bytes": 1977089,
+    "sha256": "cbec9346843e2f7bb9eb548dd9f708597e3d9684bbab1037cb9c2dbea88754ed",
+    "algorithm": "7z-ppmd",
+    "compressed_bytes": 594170,
+    "archive_sha256": "b8f2d0ad2bcfc8d36b82ac40802f07fdf31bae970d4e7511e7faaaa75214150a",
+    "verified": true,
+    "encode_seconds": 0.4282,
+    "decode_seconds": 0.5918,
+    "encode_rss_kib": 37768,
+    "decode_rss_kib": 37064,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=PPMd:o=16:mem=1024m",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = PPMD",
+      "Method = PPMD:o16:mem25"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "nahan_pg27166.txt",
+    "original_bytes": 281093,
+    "sha256": "ddf28d52eff750e9b62b53e065a16d666d27f7d468fd038a44bc887c4a429732",
+    "algorithm": "7z-ultra",
+    "compressed_bytes": 102787,
+    "archive_sha256": "a29e91a34a6195992b7ed19960cce9c1abe3f6651a84104eb899dcc3aff334f6",
+    "verified": true,
+    "encode_seconds": 0.0711,
+    "decode_seconds": 0.0082,
+    "encode_rss_kib": 13704,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:384k",
+      "Method = LZMA2:384k"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "nahan_pg27166.txt",
+    "original_bytes": 281093,
+    "sha256": "ddf28d52eff750e9b62b53e065a16d666d27f7d468fd038a44bc887c4a429732",
+    "algorithm": "7z-maxfb",
+    "compressed_bytes": 102780,
+    "archive_sha256": "f4fea0a9d143d3edd7ba46ecbb0be5da2cf3e4f4cbf0dba05e4a7cf00d7ac0e0",
+    "verified": true,
+    "encode_seconds": 0.0816,
+    "decode_seconds": 0.0088,
+    "encode_rss_kib": 13704,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=LZMA2:d=128m:fb=273:mf=bt4:mc=1000",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:384k",
+      "Method = LZMA2:384k"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "nahan_pg27166.txt",
+    "original_bytes": 281093,
+    "sha256": "ddf28d52eff750e9b62b53e065a16d666d27f7d468fd038a44bc887c4a429732",
+    "algorithm": "7z-ppmd",
+    "compressed_bytes": 86619,
+    "archive_sha256": "30874b4aafad7810cf799202c1cbd823eb53565a2d8cf21b3848d5f1de834a60",
+    "verified": true,
+    "encode_seconds": 0.039,
+    "decode_seconds": 0.0415,
+    "encode_rss_kib": 13704,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=PPMd:o=16:mem=1024m",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = PPMD",
+      "Method = PPMD:o16:mem23"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "tangshi_pg52323.txt",
+    "original_bytes": 107805,
+    "sha256": "060f5ed1ac889564e39c751c04be40438b984455a18aafe64a2c620274e0de68",
+    "algorithm": "7z-ultra",
+    "compressed_bytes": 48026,
+    "archive_sha256": "91557304bfa4d1814f49a42caa1cc92030a9da307e2ddf3fe0450affed7a8820",
+    "verified": true,
+    "encode_seconds": 0.0253,
+    "decode_seconds": 0.0052,
+    "encode_rss_kib": 13704,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:17",
+      "Method = LZMA2:17"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "tangshi_pg52323.txt",
+    "original_bytes": 107805,
+    "sha256": "060f5ed1ac889564e39c751c04be40438b984455a18aafe64a2c620274e0de68",
+    "algorithm": "7z-maxfb",
+    "compressed_bytes": 48026,
+    "archive_sha256": "899472d10e799cd7b2688eed9647d7a308da27a1dbd73e3ee416e63ca24c2eb5",
+    "verified": true,
+    "encode_seconds": 0.0284,
+    "decode_seconds": 0.0052,
+    "encode_rss_kib": 13704,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=LZMA2:d=128m:fb=273:mf=bt4:mc=1000",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:17",
+      "Method = LZMA2:17"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "tangshi_pg52323.txt",
+    "original_bytes": 107805,
+    "sha256": "060f5ed1ac889564e39c751c04be40438b984455a18aafe64a2c620274e0de68",
+    "algorithm": "7z-ppmd",
+    "compressed_bytes": 40692,
+    "archive_sha256": "daa6f16c424a2844a25e4aa00dcdc028f3bf0acd1e1c53c9475df45114602d37",
+    "verified": true,
+    "encode_seconds": 0.0169,
+    "decode_seconds": 0.0173,
+    "encode_rss_kib": 13704,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=PPMd:o=16:mem=1024m",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = PPMD",
+      "Method = PPMD:o16:mem21"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "tiangong_pg25273.txt",
+    "original_bytes": 197007,
+    "sha256": "ca894981af459afe55874458b9b9b14a4fc91d1069d955e27f33b4adac740632",
+    "algorithm": "7z-ultra",
+    "compressed_bytes": 84889,
+    "archive_sha256": "c2563a76fe4b769c8a731db0ecc1813c09c4bc852275d8a85ea79717187a329a",
+    "verified": true,
+    "encode_seconds": 0.0465,
+    "decode_seconds": 0.0073,
+    "encode_rss_kib": 13704,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:18",
+      "Method = LZMA2:18"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "tiangong_pg25273.txt",
+    "original_bytes": 197007,
+    "sha256": "ca894981af459afe55874458b9b9b14a4fc91d1069d955e27f33b4adac740632",
+    "algorithm": "7z-maxfb",
+    "compressed_bytes": 84889,
+    "archive_sha256": "256d980b0f5782cbc4dc87d8e2154d3c067345ae269c30d7e369b9d76ef86287",
+    "verified": true,
+    "encode_seconds": 0.0456,
+    "decode_seconds": 0.0062,
+    "encode_rss_kib": 13704,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=LZMA2:d=128m:fb=273:mf=bt4:mc=1000",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:18",
+      "Method = LZMA2:18"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "tiangong_pg25273.txt",
+    "original_bytes": 197007,
+    "sha256": "ca894981af459afe55874458b9b9b14a4fc91d1069d955e27f33b4adac740632",
+    "algorithm": "7z-ppmd",
+    "compressed_bytes": 73540,
+    "archive_sha256": "d1242fa3b348a75da30ef493ca995509fbe13262d70dd35f08c09baefce31cf5",
+    "verified": true,
+    "encode_seconds": 0.0273,
+    "decode_seconds": 0.0296,
+    "encode_rss_kib": 13704,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=PPMd:o=16:mem=1024m",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = PPMD",
+      "Method = PPMD:o16:mem22"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "journey_to_the_west_pg23962.txt",
+    "original_bytes": 2263209,
+    "sha256": "bd18088ccb70d3164e3a4bc9805a6ea72095d6cc3891e4f172ed0a3d281292bb",
+    "algorithm": "7z-ultra",
+    "compressed_bytes": 760178,
+    "archive_sha256": "aaaaeaabc9a5b3a8829f37feb131d8d898b768693e206c09787be9e276eee8e5",
+    "verified": true,
+    "encode_seconds": 0.8351,
+    "decode_seconds": 0.0534,
+    "encode_rss_kib": 34728,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:3m",
+      "Method = LZMA2:3m"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "journey_to_the_west_pg23962.txt",
+    "original_bytes": 2263209,
+    "sha256": "bd18088ccb70d3164e3a4bc9805a6ea72095d6cc3891e4f172ed0a3d281292bb",
+    "algorithm": "7z-maxfb",
+    "compressed_bytes": 760191,
+    "archive_sha256": "7473b41a06b6ba783884e7f2bef25a45ef379bd09fdfcf8806d1931b1ecbac88",
+    "verified": true,
+    "encode_seconds": 0.841,
+    "decode_seconds": 0.0351,
+    "encode_rss_kib": 34732,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=LZMA2:d=128m:fb=273:mf=bt4:mc=1000",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:3m",
+      "Method = LZMA2:3m"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "journey_to_the_west_pg23962.txt",
+    "original_bytes": 2263209,
+    "sha256": "bd18088ccb70d3164e3a4bc9805a6ea72095d6cc3891e4f172ed0a3d281292bb",
+    "algorithm": "7z-ppmd",
+    "compressed_bytes": 633194,
+    "archive_sha256": "a560fbd962378e30b358ccc8f8a79da3624cbdb56dca6e2b9e8586bd290f7f2e",
+    "verified": true,
+    "encode_seconds": 0.4337,
+    "decode_seconds": 0.5285,
+    "encode_rss_kib": 54548,
+    "decode_rss_kib": 53464,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=PPMd:o=16:mem=1024m",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = PPMD",
+      "Method = PPMD:o16:mem26"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "custom_demo.txt",
+    "original_bytes": 28024,
+    "sha256": "36bc6b87a24e20947430f8aeb3c02ce8523cb38f9cd7a5abdf916e2d6efc1461",
+    "algorithm": "7z-ultra",
+    "compressed_bytes": 523,
+    "archive_sha256": "b29a894040227de79ac02a690c30c9f783122cbaf17662d7a02dc49cf6592eb7",
+    "verified": true,
+    "encode_seconds": 0.013,
+    "decode_seconds": 0.0035,
+    "encode_rss_kib": 13704,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:15",
+      "Method = LZMA2:15"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "custom_demo.txt",
+    "original_bytes": 28024,
+    "sha256": "36bc6b87a24e20947430f8aeb3c02ce8523cb38f9cd7a5abdf916e2d6efc1461",
+    "algorithm": "7z-maxfb",
+    "compressed_bytes": 523,
+    "archive_sha256": "b29a894040227de79ac02a690c30c9f783122cbaf17662d7a02dc49cf6592eb7",
+    "verified": true,
+    "encode_seconds": 0.0074,
+    "decode_seconds": 0.0047,
+    "encode_rss_kib": 13704,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=LZMA2:d=128m:fb=273:mf=bt4:mc=1000",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = LZMA2:15",
+      "Method = LZMA2:15"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  },
+  {
+    "file": "custom_demo.txt",
+    "original_bytes": 28024,
+    "sha256": "36bc6b87a24e20947430f8aeb3c02ce8523cb38f9cd7a5abdf916e2d6efc1461",
+    "algorithm": "7z-ppmd",
+    "compressed_bytes": 855,
+    "archive_sha256": "a7d921fee99bbc83c1a93ce78f3aa52bc6d797ea2245cd9106121adab3164b62",
+    "verified": true,
+    "encode_seconds": 0.005,
+    "decode_seconds": 0.006,
+    "encode_rss_kib": 13704,
+    "decode_rss_kib": 13704,
+    "version": "7-Zip (z) 26.07 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-12-29",
+    "options": [
+      "-t7z",
+      "-mx=9",
+      "-m0=PPMd:o=16:mem=1024m",
+      "-mmt=1"
+    ],
+    "method": [
+      "Method = PPMD",
+      "Method = PPMD:o16:mem19"
+    ],
+    "binary_sha256": "8e9f57e616fb166609aef388eef3908fd9e4c319d78506e3800db75e85fb7ceb"
+  }
+]

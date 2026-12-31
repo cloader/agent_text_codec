@@ -1,0 +1,110 @@
+[
+  {
+    "dataset": "红楼梦",
+    "kind": "古典章回小说",
+    "id": 24264,
+    "url": "https://www.gutenberg.org/cache/epub/24264/pg24264.txt",
+    "file": "hongloumeng_pg24264.txt",
+    "encoding": "UTF-8",
+    "bytes": 2663455,
+    "sha256": "ff1526996bf4b81807651921a85e5c1c0f1d1d123c9fa4553057ba6a3ec72011"
+  },
+  {
+    "dataset": "三国演义",
+    "kind": "历史章回小说",
+    "id": 23950,
+    "url": "https://www.gutenberg.org/cache/epub/23950/pg23950.txt",
+    "file": "sanguo_pg23950.txt",
+    "encoding": "UTF-8",
+    "bytes": 1863656,
+    "sha256": "ed422e10c16c19af7ca7b09ca0320012e60776b3d7cb054769b8f7d9a19aea7d"
+  },
+  {
+    "dataset": "水浒传",
+    "kind": "古典章回小说",
+    "id": 23863,
+    "url": "https://www.gutenberg.org/cache/epub/23863/pg23863.txt",
+    "file": "shuihu_pg23863.txt",
+    "encoding": "UTF-8",
+    "bytes": 1632003,
+    "sha256": "9d5b723b57f462545d412593870e7f48157829777b9329350a29bc44fd654789"
+  },
+  {
+    "dataset": "聊斋志异",
+    "kind": "文言短篇小说集",
+    "id": 51828,
+    "url": "https://www.gutenberg.org/cache/epub/51828/pg51828.txt",
+    "file": "liaozhai_pg51828.txt",
+    "encoding": "UTF-8",
+    "bytes": 1473883,
+    "sha256": "25b6e83de91e0a41a6792d041e462f7c8e9cca062451af1215daee2927f067b8"
+  },
+  {
+    "dataset": "儒林外史",
+    "kind": "讽刺小说",
+    "id": 24032,
+    "url": "https://www.gutenberg.org/cache/epub/24032/pg24032.txt",
+    "file": "rulin_pg24032.txt",
+    "encoding": "UTF-8",
+    "bytes": 853632,
+    "sha256": "98a08c88b154cfef2e6a4436f124b1e29254839c04cf0bc4538ce1fc87610393"
+  },
+  {
+    "dataset": "史记",
+    "kind": "文言史书",
+    "id": 24226,
+    "url": "https://www.gutenberg.org/cache/epub/24226/pg24226.txt",
+    "file": "shiji_pg24226.txt",
+    "encoding": "UTF-8",
+    "bytes": 1977089,
+    "sha256": "cbec9346843e2f7bb9eb548dd9f708597e3d9684bbab1037cb9c2dbea88754ed"
+  },
+  {
+    "dataset": "呐喊",
+    "kind": "近现代白话短篇集",
+    "id": 27166,
+    "url": "https://www.gutenberg.org/cache/epub/27166/pg27166.txt",
+    "file": "nahan_pg27166.txt",
+    "encoding": "UTF-8",
+    "bytes": 281093,
+    "sha256": "ddf28d52eff750e9b62b53e065a16d666d27f7d468fd038a44bc887c4a429732"
+  },
+  {
+    "dataset": "唐诗三百首",
+    "kind": "古典诗歌",
+    "id": 52323,
+    "url": "https://www.gutenberg.org/cache/epub/52323/pg52323.txt",
+    "file": "tangshi_pg52323.txt",
+    "encoding": "UTF-8",
+    "bytes": 107805,
+    "sha256": "060f5ed1ac889564e39c751c04be40438b984455a18aafe64a2c620274e0de68"
+  },
+  {
+    "dataset": "天工开物",
+    "kind": "古代技术百科",
+    "id": 25273,
+    "url": "https://www.gutenberg.org/cache/epub/25273/pg25273.txt",
+    "file": "tiangong_pg25273.txt",
+    "encoding": "UTF-8",
+    "bytes": 197007,
+    "sha256": "ca894981af459afe55874458b9b9b14a4fc91d1069d955e27f33b4adac740632"
+  },
+  {
+    "file": "journey_to_the_west_pg23962.txt",
+    "dataset": "西游记",
+    "url": "https://www.gutenberg.org/ebooks/23962",
+    "kind": "古典小说",
+    "bytes": 2263209,
+    "sha256": "bd18088ccb70d3164e3a4bc9805a6ea72095d6cc3891e4f172ed0a3d281292bb",
+    "encoding": "UTF-8"
+  },
+  {
+    "file": "custom_demo.txt",
+    "dataset": "合成排版文本",
+    "url": "",
+    "kind": "历史合成对照",
+    "bytes": 28024,
+    "sha256": "36bc6b87a24e20947430f8aeb3c02ce8523cb38f9cd7a5abdf916e2d6efc1461",
+    "encoding": "GB18030"
+  }
+]

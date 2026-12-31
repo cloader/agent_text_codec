@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+/book.kpa4
+/restored.txt
+/kpa4/book.kpa4
+/kpa4/restored.txt
+/kpa4/clean/
+/kpa4/output/
+/kpa4/my-*/
+private/
+data/
+work/
+*.parquet
+*.7z
+*.bin
+*.inp
+*.out
