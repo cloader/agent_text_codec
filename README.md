@@ -1,20 +1,25 @@
-# KPA1
+# KPA
 
-**基于 Coding Agent 程序合成思想的专用文本无损压缩器。**
+**基于论文 [Data Compression via Coding Agents](https://arxiv.org/abs/2612.43157) 的中文无损压缩实验与实现。**
 
-设计灵感来自 Google Research 论文 [Data Compression via Coding Agents](https://arxiv.org/abs/2612.43157)。KPA1 面向 UTF-8 与 GB18030 文本，通过分析数据结构、可逆标记化和自适应上下文预测生成紧凑的无损归档。核心负载由 C++ 自实现的 PPM-D 风格概率模型与整数算术编码生成，而非调用现成通用压缩算法。解压全程离线，无需大模型。
+把解码程序也算进压缩包，针对中文文本设计的压缩器还能比通用工具压得更小吗？
+
+论文让编程 Agent 为每个输入合成解码程序。[论文第 2 节](https://arxiv.org/pdf/2612.43157#page=2)
+
+KPA 在开发阶段用 Agent 试验不同方法，将有效方案做成一套可复用的[中文压缩器](src/)。压缩时按文本结构选择编码方法，解压时无需大模型或外部词典。这里检验的是中文文本上的完整归档成本，未复现论文的逐文件程序合成和全部基准。
 
 ## 特性
 
-- **专用文本编码**：将重复的空白排版模式合并为可逆标记，可选重复词组挖掘。
-- **上下文建模**：默认三阶上下文预测、逐级回退及更新排除策略。
-- **严格无损**：压缩前后逐字节比较，归档内保存原始长度与 SHA-256。
-- **可解释归档**：完整解码源码、词典、封装头和编码负载全部计入归档大小。
-- **离线执行**：默认仅需 Python 标准库与 C++17 编译器；不用 AI API 或外部词典。
+- **按内容编码**　识别规则编号、短文本和长篇作品，分别处理。
+- **保留原始字节**　支持 UTF-8 和可无损往返的 GB18030，保留换行、空白和 BOM。
+- **兼容旧档**　压缩默认使用最新版，解压按文件头自动识别版本。
+- **完整计量**　归档大小包括解码源码、字典、封装头和编码负载。
 
 ## 实测压缩率
 
-压缩率 = 压缩后归档字节数 ÷ 原字节数 × 100%，越低越好。括号内为完整归档大小。以下均为相同原始字节上的本机实测，而非论文其他数据集的结果。
+在 10 部公开中文作品上，每部从 9 种传统配置中取最小档，共 **3,895,981 B**。KPA5 计入解码程序后共 **3,525,219 B**，缩小 **9.52%**，其中 9 部更小。《唐诗三百首》比最小对照大 206 B。KPA5 的解压耗时也更长。[实验方法与逐本结果](experiments/)
+
+压缩率 = 完整归档字节数 ÷ 原文字节数 × 100%，越低越好。括号内为完整归档大小。同一列使用相同的原始字节。
 
 | 算法 | 合成中文文本（28,024 B） | 《西游记》（2,263,209 B） | 《凡人修仙传》（16,070,242 B） |
 |---|---:|---:|---:|
@@ -34,82 +39,84 @@
 | KPA4 | 29.89% (8,375 B) | 25.82% (584,393 B) | 26.50% (4,258,683 B) |
 | KPA5 | **2.09% (586 B)** | **25.61% (579,671 B)** | **26.47% (4,254,501 B)** |
 
-三组 7-Zip 均使用最高等级 `-mx=9`。KPB2 仅支持 UTF-8，表中「—」表示不适用。
+三种 7-Zip 配置均使用最高等级 `-mx=9`。KPB2 只支持 UTF-8，「—」表示不适用。合成样本中的编号有固定规律，不能代表普通短文。
 
-**测试语料**　[合成中文文本](kpa4/public/inputs/custom_demo.txt) · [《西游记》](kpa4/public/inputs/journey_to_the_west_pg23962.txt)（[来源](https://www.gutenberg.org/ebooks/23962)） · [《凡人修仙传》](https://www.sudugu.cc/modules/article/packdown.php?aid=191) · [更多语料与归档](docs/samples.md)
+**测试语料**　[合成中文文本](samples/custom_demo.txt) · [《西游记》](samples/journey_to_the_west_pg23962.txt) · [《凡人修仙传》](https://www.sudugu.cc/modules/article/packdown.php?aid=191) · [全部语料与归档](samples/)
 
-## 版本更新
-
-- **KPA1**　用可逆标记、上下文预测和算术编码压缩中文文本。
-- **[KPA2](kpa4/legacy/)**　用码点差分缩小字典。
-- **[KPB2](kpa4/legacy/)**　按 8 MiB 分块处理大型 UTF-8 文件。
-- **[KPA3](kpa4/legacy3/)**　结合长距离匹配与多种上下文预测。
-- **[KPA4](kpa4/)**　按相邻字符的分布建树，加入整数向量预测。
-- **KPA5（本地实测）**　小文件按结构选择编码方式，大文件合并低频字。
+**公开记录**　[各文件对照 CSV](experiments/comparison.csv) · [源码、字典与负载分项](experiments/kpa5.json)
 
 ## 快速开始
 
-环境要求：Python 3.10 或更新、PATH 中的 g++ 或 clang++（支持 C++17）。Linux/Python 3.12 已实际测试，Windows 可使用 WSL 或 MSYS2；原生 Windows 尚未验证。可选词组模式需要 NumPy。
+在仓库根目录运行。完整环境需要 Python 3.11+、NumPy、gcc 和 g++。已在支持 AVX2、BMI、BMI2、LZCNT、POPCNT 的小端 Linux x86-64 上验证。解压不需要 NumPy。
 
 ```bash
 # 压缩
-python agent_codec.py compress samples/custom_demo.txt custom.kpa
+python3 agent_codec.py compress samples/custom_demo.txt custom.kpa
 
 # 解压
-python agent_codec.py decompress custom.kpa restored.txt
+python3 agent_codec.py decompress custom.kpa restored.txt
 
-# 查看归档信息
-python agent_codec.py inspect custom.kpa
+# 查看归档信息并逐字节核对
+python3 agent_codec.py inspect custom.kpa
+cmp samples/custom_demo.txt restored.txt
 ```
 
-压缩命令自动编译编码器，并在生成归档前执行完整解码校验；解压通过长度和 SHA-256 验证才写入文件。输出路径必须不存在。默认支持64 MiB以内的非空 UTF-8/GB18030 原始文本，采用内存处理方式。
+输出文件须事先不存在。`cmp` 无输出且退出码为 0 表示原文完全一致。复现实测时请下载原始 TXT，避免复制网页内容造成换行变化。
+
+### 复现实验
+
+```bash
+python3 experiments/reproduce.py
+```
+
+这条命令从归档提取解码源码，在临时目录中恢复 11 份公开样本并逐字节比对，再对 10 部作品计算完整归档大小。加 `--rebuild` 可重新压缩。两种方式均使用已验证的传统对照记录。
 
 ### 可选参数
 
-| 参数 | 功能 |
+| 命令 | 用途 |
 |---|---|
-| `--order 2` / `--order 4` | 调整上下文阶数（默认3） |
-| `--all-context-updates` | 使用完整上下文更新策略 |
-| `--phrases 4000` | 挖掘重复词组候选（需 NumPy） |
+| `python3 agent_codec.py --version` | 查看默认编码版本 |
+| `python3 agent_codec.py compress --help` | 查看支持的格式及参数 |
+| `python3 agent_codec.py compress samples/custom_demo.txt old.kpa --format KPA1` | 指定旧版编码器 |
 
 ## 算法原理
 
-1. **可逆标记化**：将连贯的空格与换行序列作为独立符号保留，不丢失任何字节。
-2. **构建字典**：根据频率分配符号索引，可选合并频繁的字符序列。
-3. **自适应预测**：通过前序符号上下文预测当前符号的概率，未命中时逐阶回退，并进行更新排除。
-4. **整数算术编码**：根据预测概率将符号流编码成紧凑的比特流。
-5. **封装和验证**：写入字典、解码源程序、原始长度和 SHA-256；必须能逐字节恢复原始文件。
+1. **识别结构**　检查文本编码、大小和重复规则，选择一种可逆的表示方式。
+2. **建立模型**　对普通中文文本学习符号和上下文，依据已出现的内容预测下一个符号。规则编号可直接用模板表示。
+3. **编码与封装**　将重建所需的程序、参数和数据写入同一份归档。很短的普通文本使用 bzip2 保存字面内容，计入程序后可能比原文大。
+4. **还原与校验**　按文件头选择可信的本地解码器，恢复原始字节并核对 SHA-256。
 
-```text
-原始文本 → 可逆标记化 → 自适应上下文预测 → 算术编码 → .kpa
-                ↘ 字典与解码程序 ──────────────────────↗
-```
+## 归档结构
 
-## KPA1 归档结构
-
-| 组成 | 说明 |
+| 组成 | 内容 |
 |---|---|
-| 固定头 | 76 字节，包含 magic、长度、SHA-256、模型参数与分段长度 |
-| Python 源码 | 使用 zlib 压缩的封装与解码逻辑 |
-| C++ 源码 | 使用 zlib 压缩的算术编解码核心 |
-| 字典 | 使用 zlib 压缩的可逆符号定义 |
-| 负载 | 自实现的整数算术编码流 |
+| 文件头 | 格式标识、校验值和解码所需的长度或参数 |
+| 解码程序 | 压缩后的 Python 源码及相应的 C 或 C++ 源码 |
+| 字典或模板 | 当前文件的符号表、词组或编号规则，按需保存 |
+| 负载 | 编码后的数据，纯模板归档可省略 |
 
-所有归档组成均计入压缩大小；固定的 Python/C++ 编译器运行时不计入。解码器仅编译与本地可信源码一致的归档程序，不自动执行未知嵌入代码。SHA-256 用于完整性校验而非身份认证；该项目为实验性实现，未经过生产级安全审计。解压不可信档案时应使用隔离环境和资源限制。
+通用运行环境和编译器的安装体积不计入归档。`inspect` 仅读取头部，完整性请通过解压检查。处理来源不明的归档时，请使用隔离环境。
 
 ## 项目结构
 
 ```text
-agent_codec.py       # 压缩/解压/检查入口
-ppm.cpp              # 完整上下文更新版本
-ppm_ue.cpp           # 默认更新排除版算术编码器
-samples/            # 合成、公共领域原件及对应归档
-RESULTS_zh.md        # 详细实验与算法对比
-comparison.csv       # 21组精确指标与校验结果
+agent_codec.py    # 压缩、解压、查看归档信息
+src/              # 当前压缩器与独立解码源码
+experiments/      # 论文方法对照、复现实验和测量记录
+samples/          # 公共文本原件与归档
+legacy/           # 历史实现和旧格式说明
+tests/            # 跨版本兼容性测试
 ```
 
-《西游记》来自 Project Gutenberg #23962。《凡人修仙传》使用外部链接，仓库不分发该书原文或可逆归档。
+## 版本更新
+
+- **[KPA5](src/)**　按文件结构选择编码方式，减少小文件开销。
+- **[KPA4](legacy/kpa4/)**　按邻字分布建树，加入整数向量预测。
+- **[KPA3](legacy/kpa3/)**　结合长距离匹配和多上下文预测。
+- **[KPB2](legacy/kpa2/#kpb2)**　按 8 MiB 分块处理大型 UTF-8 文本。
+- **[KPA2](legacy/kpa2/)**　使用码点差分缩小字典。
+- **[KPA1](legacy/kpa1/)**　实现可逆标记、上下文预测和算术编码。
 
 ## 参考论文
 
-Yaniv Leviathan. *Data Compression via Coding Agents*. Google Research, 2026. [arXiv:2612.43157](https://arxiv.org/abs/2612.43157)。KPA1 是独立实现，不是论文官方 .kolm 格式，也未宣称复现论文全部基准。
+Yaniv Leviathan. *Data Compression via Coding Agents*. Google Research, 2026. [arXiv:2612.43157](https://arxiv.org/abs/2612.43157)。KPA 是独立实现，使用自己的归档格式。

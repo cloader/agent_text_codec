@@ -1,143 +1,151 @@
 #!/usr/bin/env python3
-"""Agent-authored character/phrase tokenizer and PPM arithmetic archive (KPA1).
-Python standard library + local C++17 compiler. NumPy only for optional phrase mining.
-No LLM/network in either encode or decode after synthesis."""
+"""Compress with KPA5 by default. Resolve each archive by its four-byte signature."""
+import argparse
+import json
+import os
 from pathlib import Path
-import argparse,array,collections,hashlib,io,json,os,re,shutil,struct,subprocess,sys,tempfile,zlib,time
-HERE=Path(__file__).resolve().parent
-HEAD=struct.Struct(">4sQ32sQHBBIIIQ")
-MAX=64*1024*1024
-def hash_bytes(b):return hashlib.sha256(b).digest()
-def zdec(p,limit):
-    d=zlib.decompressobj();b=d.decompress(p,limit+1)
-    if len(b)>limit or not d.eof or d.unused_data:raise ValueError("invalid bounded zlib stream")
-    return b
-def pack(data,n,a,o,ue,dictz,payload):
-    py=zlib.compress(Path(__file__).read_bytes(),9)
-    cpp=zlib.compress((HERE/("ppm_ue.cpp" if ue else "ppm.cpp")).read_bytes(),9)
-    return HEAD.pack(b"KPA1",len(data),hash_bytes(data),n,a,o,int(ue),len(py),len(cpp),len(dictz),len(payload))+py+cpp+dictz+payload
-def unpack(arc):
-    if len(arc)<HEAD.size:raise ValueError("short archive")
-    magic,size,sha,n,a,o,ue,np,nc,nd,nr=HEAD.unpack_from(arc)
-    if magic!=b"KPA1" or size>MAX or not 1<=n<=size or not 1<=a<=65535 or not 0<=o<=4 or ue not in (0,1):raise ValueError("invalid metadata")
-    if np>65536 or nc>65536 or nd>4*1024*1024 or nr>MAX*2 or HEAD.size+np+nc+nd+nr!=len(arc):raise ValueError("invalid archive lengths")
-    off=HEAD.size;py=zdec(arc[off:off+np],65536);off+=np
-    cpp=zdec(arc[off:off+nc],65536);off+=nc
-    dic=zdec(arc[off:off+nd],4*1024*1024);off+=nd
-    if py!=Path(__file__).read_bytes() or cpp!=(HERE/("ppm_ue.cpp" if ue else "ppm.cpp")).read_bytes():
-        raise ValueError("embedded program differs from trusted local version; inspect manually, never auto-execute")
-    d=[];i=0
-    for _ in range(a):
-        if i+2>len(dic):raise ValueError("truncated dictionary")
-        m=struct.unpack_from("<H",dic,i)[0];i+=2
-        if not 1<=m<=len(dic)-i:raise ValueError("invalid dictionary")
-        d.append(dic[i:i+m]);i+=m
-    if i!=len(dic):raise ValueError("extra dictionary bytes")
-    return size,sha,n,a,o,ue,d,arc[off:],{"header":HEAD.size,"python_z":np,"cpp_z":nc,"dictionary_z":nd,"payload":nr}
-def run_ppm(mode,payload,a,o,n,ue):
-    compiler=shutil.which("g++") or shutil.which("clang++")
-    if not compiler:raise RuntimeError("C++17 compiler g++ or clang++ not found")
-    with tempfile.TemporaryDirectory(prefix="kpa-") as tmp:
-        p=Path(tmp);src=HERE/("ppm_ue.cpp" if ue else "ppm.cpp")
-        exe=p/("ppm.exe" if os.name=="nt" else "ppm")
-        subprocess.run([compiler,"-std=c++17","-O3","-DNDEBUG",str(src),"-o",str(exe)],check=True,timeout=120)
-        (p/"in").write_bytes(payload)
-        subprocess.run([str(exe),mode,str(p/"in"),str(p/"out"),str(a),str(o),str(n)],check=True,timeout=900)
-        if (p/"out").stat().st_size>2*MAX:raise ValueError("coder output too large")
-        return (p/"out").read_bytes()
-def restore(arc):
-    size,sha,n,a,o,ue,d,payload,parts=unpack(arc)
-    words=run_ppm("d",payload,a,o,n,ue)
-    if len(words)!=2*n:raise ValueError("token count mismatch")
-    ids=array.array("H");ids.frombytes(words)
-    if sys.byteorder!="little":ids.byteswap()
-    out=io.BytesIO()
-    for x in ids:
-        if x>=len(d) or out.tell()+len(d[x])>size:raise ValueError("invalid decoded token")
-        out.write(d[x])
-    result=out.getvalue()
-    if len(result)!=size or hash_bytes(result)!=sha:raise ValueError("SHA-256 mismatch")
-    return result,parts
-def to_bytes(xs):
-    z=array.array("H",xs)
-    if sys.byteorder!="little":z.byteswap()
-    return z.tobytes()
-def phrases(ids,dictionary,count):
-    import numpy as np
-    if len(ids)<4:return ids,dictionary
-    a=np.asarray(ids,dtype=np.uint64)
-    # 16-bit packed context keys, at most four tokens per candidate.
-    mask=65535;choices=[]
-    for n in (2,3,4):
-        k=a[:len(a)-n+1].copy()
-        for j in range(1,n):k=(k<<16)|a[j:len(a)-n+j+1]
-        v,c=np.unique(k,return_counts=True)
-        for i in np.argsort(c)[-10000:]:
-            if c[i]>=5:choices.append((int(c[i])*(n-1),n,int(v[i])))
-    choices.sort(reverse=True);tables={2:{},3:{},4:{}}
-    for _,n,key in choices[:min(count,65535-len(dictionary))]:
-        symbols=[(key>>(16*(n-1-i)))&mask for i in range(n)]
-        word=b"".join(dictionary[x] for x in symbols)
-        if len(word)>65535:continue
-        tables[n][key]=len(dictionary);dictionary.append(word)
-    out=[];i=0
-    while i<len(ids):
-        key=ids[i];last=None;size=1
-        for n in (2,3,4):
-            if i+n>len(ids):break
-            key=(key<<16)|ids[i+n-1]
-            hit=tables[n].get(key)
-            if hit is not None:last=hit;size=n
-        if last is None:out.append(ids[i]);i+=1
-        else:out.append(last);i+=size
-    # Renumber only used tokens by frequency.
-    counts=collections.Counter(out);order=sorted(counts,key=lambda x:(-counts[x],x))
-    index={x:i for i,x in enumerate(order)}
-    return [index[x] for x in out],[dictionary[x] for x in order]
-def tokenize(data,phrase_count):
-    for encoding in ("utf-8","gb18030"):
-        try:
-            s=data.decode(encoding)
-            if s.encode(encoding)==data:break
-        except UnicodeError:pass
-    else:raise ValueError("only bit-exact UTF-8 or GB18030 text supported")
-    tokens=re.findall(r"[ \r\n]+|[^ \r\n]",s)
-    # Long runs are split to keep each dictionary entry within uint16 length.
-    tokens=[chunk for tok in tokens for chunk in (tok[i:i+16000] for i in range(0,len(tok),16000))]
-    counts=collections.Counter(tokens);words=sorted(counts,key=lambda x:(-counts[x],x))
-    if len(words)>65535:raise ValueError("alphabet exceeds uint16")
-    index={x:i for i,x in enumerate(words)}
-    ids=[index[x] for x in tokens];dictionary=[x.encode(encoding) for x in words]
-    if phrase_count:ids,dictionary=phrases(ids,dictionary,phrase_count)
-    d=b"".join(struct.pack("<H",len(s))+s for s in dictionary)
-    return to_bytes(ids),len(ids),len(dictionary),zlib.compress(d,9)
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    sp=p.add_subparsers(dest="command",required=True)
-    for cmd in ("compress","decompress","inspect"):
-        a=sp.add_parser(cmd);a.add_argument("input",type=Path)
-        if cmd!="inspect":a.add_argument("output",type=Path)
-        if cmd=="compress":
-            a.add_argument("--order",type=int,choices=range(5),default=3);a.add_argument("--all-context-updates",action="store_true");a.add_argument("--phrases",type=int,default=0)
-    a=p.parse_args()
-    if a.input.stat().st_size>2*MAX:raise ValueError("input too large")
-    data=a.input.read_bytes()
-    if a.command=="inspect":
-        size,sha,n,alph,o,ue,d,payload,parts=unpack(data)
-        print(json.dumps({"source_bytes":size,"archive_bytes":len(data),"sha256":sha.hex(),"tokens":n,"alphabet":alph,"order":o,"update_exclusion":bool(ue),"parts_bytes":parts},indent=2));return
-    if a.output.exists() or a.input.resolve()==a.output.resolve():raise FileExistsError("choose a new output path")
-    t=time.monotonic()
-    if a.command=="compress":
-        if not 1<=len(data)<=MAX or not 0<=a.phrases<=20000:raise ValueError("input or phrase count out of range")
-        ids,n,alph,dz=tokenize(data,a.phrases);ue=not a.all_context_updates
-        payload=run_ppm("e",ids,alph,a.order,n,ue)
-        archive=pack(data,n,alph,a.order,ue,dz,payload)
-        # A candidate is accepted only after compilation of trusted decoder and full byte-for-byte validation.
-        res,parts=restore(archive)
-        if res!=data:raise ValueError("roundtrip mismatch")
-        a.output.write_bytes(archive);print(f"{len(data)} -> {len(archive)} B; {len(data)/len(archive):.4f}x; verified; {time.monotonic()-t:.2f}s")
+import struct
+import sys
+
+ROOT = Path(__file__).resolve().parent
+DEFAULT = "KPA5"
+ENCODE = {
+    "KPA1": ("legacy/kpa1/agent_codec.py", "compress"),
+    "KPA2": ("legacy/kpa2/codec2.py", "compress"),
+    "KPB2": ("legacy/kpa2/compress_large.py",),
+    "KPA3": ("legacy/kpa3/encode.py",),
+    "KPA4": ("legacy/kpa4/encode.py",),
+    "KPA5": ("src/encode.py",),
+}
+DECODE = {
+    "KPA1": ("legacy/kpa1/agent_codec.py", "decompress"),
+    "KPA2": ("legacy/kpa2/decode2.py",),
+    "KPB2": ("legacy/kpa2/decode_large.py",),
+    "KPA3": ("legacy/kpa3/unpack.py",),
+    "KPA4": ("legacy/kpa4/decode.py",),
+    "KPA5": ("src/decode.py",),
+}
+FORMATS = {k: k for k in DECODE}
+FORMATS.update(KPG3="KPA3", K5RT="KPA5", K5LP="KPA5", K5MC="KPA5")
+
+
+def identify(path):
+    with path.open("rb") as stream:
+        magic = stream.read(4).decode("ascii", errors="replace")
+    if magic not in FORMATS:
+        raise ValueError("unknown or truncated KPA archive")
+    return magic, FORMATS[magic]
+
+
+def inspect(path, magic, version):
+    """Read sizes and the claimed digest without running embedded code."""
+    length = path.stat().st_size
+
+    def header(fmt):
+        h = struct.Struct(fmt)
+        with path.open("rb") as stream:
+            return h.size, h.unpack(stream.read(h.size))
+
+    info = {"version": version, "magic": magic, "archive_bytes": length}
+    if version in ("KPA1", "KPA2"):
+        n, (_, raw, digest, tokens, alphabet, order, option, py, native, book, data) = header(">4sQ32sQHBBIIIQ")
+        info.update(tokens=tokens, alphabet=alphabet, order=order)
+        if version == "KPA1":
+            info["update_exclusion"] = bool(option)
+        else:
+            info["variant"] = option
+    elif magic == "KPB2":
+        n, (_, raw, digest, blocks, wrapper, py, native) = header(">4sQ32sIIII")
+        if not 1 <= blocks <= 1000000:
+            raise ValueError("invalid block count")
+        py += wrapper
+        book = 0
+        data = length - n - py - native
+        if data < blocks * 8:
+            raise ValueError("invalid block lengths")
+        info["blocks"] = blocks
+    elif magic == "K5RT":
+        n, (_, py, digest, prefix, gap, width, _, _, count) = header("<4sH32sIIIqqI")
+        book, data, native = length - n - py, 0, 0
+        if not 3 <= count <= 65536 or not 1 <= width <= 18 or prefix + gap > book:
+            raise ValueError("invalid numeric template")
+        raw = book + width * count + gap * (count - 2)
+        info["profile"] = "repeat"
+    elif magic == "K5LP":
+        n, (_, py, digest, _) = header("<4sH32sI")
+        data, native, book = length - n - py, 0, 0
+        # The literal header does not store the raw length.
+        raw = None
+        info["profile"] = "page"
     else:
-        res,parts=restore(data);a.output.write_bytes(res);print(f"{len(res)} bytes SHA-256 verified; {time.monotonic()-t:.2f}s")
-if __name__=="__main__":
-    try:main()
-    except (ValueError,RuntimeError,OSError,subprocess.SubprocessError,zlib.error) as e:sys.exit(str(e))
+        fmt = "<4sBIIIIII32s32s" if version == "KPA3" else "<4sBBIIIIII32s32s"
+        n, fields = header(fmt)
+        raw, tokens, py, native, book, data, digest, _ = fields[-8:]
+        info["tokens"] = tokens
+        if version == "KPA5":
+            info["profile"] = "micro" if magic == "K5MC" else "model"
+    parts = dict(header=n, python_z=py, dictionary_z=book, payload=data)
+    parts["cpp_z" if version in ("KPA1", "KPA2") else "native_z"] = native
+    if sum(parts.values()) != length or min(parts.values()) < 0:
+        raise ValueError("archive length mismatch")
+    info.update(source_bytes=raw, sha256=digest.hex(), parts_bytes=parts)
+    return info
+
+
+def execute(command, source, output, extra=()):
+    if os.path.lexists(output):
+        raise FileExistsError(f"output already exists: {output}")
+    entry, *args = command
+    # Use absolute input and output names, including names starting with '-'.
+    argv = [sys.executable, "-B", str(ROOT / entry), *args,
+            str(source.absolute()), str(output.absolute()), *extra]
+    os.execv(sys.executable, argv)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--version", action="version", version=DEFAULT)
+    sub = cli.add_subparsers(dest="action", required=True)
+    compress = sub.add_parser("compress", help="encode a text file")
+    decompress = sub.add_parser("decompress", help="restore by signature, ignoring file extension")
+    show = sub.add_parser("inspect", help="show header metadata without decoding or validating the payload")
+    for parser in (compress, decompress, show):
+        parser.add_argument("input", type=Path)
+        if parser != show:
+            parser.add_argument("output", type=Path)
+    compress.add_argument("--format", choices=tuple(ENCODE), type=str.upper, help="default KPA5")
+    compress.add_argument("--profile", choices=("auto", "model", "micro", "page", "repeat"), help="KPA5 only")
+    legacy = compress.add_argument_group("KPA1 options (select KPA1 if --format is omitted)")
+    legacy.add_argument("--order", type=int, choices=range(5))
+    legacy.add_argument("--all-context-updates", action="store_true")
+    legacy.add_argument("--phrases", type=int)
+    args = cli.parse_args()
+    if args.action == "compress":
+        extra = []
+        if args.order is not None:
+            extra.extend(["--order", str(args.order)])
+        if args.all_context_updates:
+            extra.append("--all-context-updates")
+        if args.phrases is not None:
+            extra.extend(["--phrases", str(args.phrases)])
+        version = args.format or ("KPA1" if extra else DEFAULT)
+        if extra and version != "KPA1":
+            cli.error("legacy options require KPA1")
+        if args.profile:
+            if version != "KPA5":
+                cli.error("--profile requires KPA5")
+            extra.extend(["--profile", args.profile])
+        execute(ENCODE[version], args.input, args.output, extra)
+    else:
+        magic, version = identify(args.input)
+        if args.action == "inspect":
+            print(json.dumps(inspect(args.input, magic, version), indent=2))
+        else:
+            execute(DECODE[version], args.input, args.output)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, struct.error) as error:
+        sys.exit(str(error))

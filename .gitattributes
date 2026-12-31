@@ -1,8 +1,11 @@
-# Decoder sources and benchmark records are byte-exact, including line endings.
-agent_codec.py text eol=lf
-ppm*.cpp text eol=lf
-samples/** -text
-kpa4/** -text
+# Source and sample bytes are embedded or measured as-is.
+*.py text eol=lf
+*.cpp text eol=lf
+*.c text eol=lf
+*.md text eol=lf
+*.json -text
+*.csv -text
+samples/*.txt -text
 *.kpa binary
 *.kpa4 binary
-*.pdf binary
+*.kpa5 binary
