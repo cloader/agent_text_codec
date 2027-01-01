@@ -1,0 +1,8 @@
+﻿dataset,bytes,characters,quote,voice,time,office,figures,latin,line,romanized,address,two_lf,four_lf,wrap_hypotheses
+红楼梦,2663455,954114,318.453,250.274,65.894,26.674,1.866,159.75,301.819,4.339,344.875,0,0,seams/elastic/prose/vary/fused/hanging/double/fixed
+三国演义,1863656,662994,435.977,187.769,46.682,96.441,2.247,230.153,327.032,4.299,152.339,0,0,fixed/elastic/hanging/fused/double/prose/vary/seams
+水浒传,1632003,581003,405.867,194.302,45.301,58.864,2.651,261.754,297.675,12.186,208.45,0,0,fixed/elastic/fused/prose/vary/double/seams/hanging
+聊斋志异,1473883,512061,373.373,158.575,78.663,70.285,3.261,297.816,97.156,5.449,141.194,0,0,
+儒林外史,853632,300318,375.335,208.546,77.984,55.075,4.961,505.764,81.48,8.99,306.042,0,0,prose/elastic/fused/seams/vary/fixed/double/hanging
+史记,1977089,705361,232.675,124.376,98.021,375.978,2.112,215.294,355.534,3.856,186.685,0,0,elastic/fixed/fused/hanging/double/prose/vary/seams
+西游记,2263209,804169,444.596,186.031,39.905,66.864,1.915,189.264,337.864,3.382,304.725,0,0,seams/vary/fused/hanging/elastic/prose/double/fixed

@@ -45,5 +45,6 @@ def optimize(ids,counts,rank,profile):
             axis=(weights*(scores>=scores[order[split]]))@points
         del points
         return np.concatenate([cut(group[np.sort(sub)],depth+1) for sub in (order[:split],order[split:])])
-    return cut(rank,0)
-
+    ordered=cut(rank,0)
+    del cut
+    return ordered

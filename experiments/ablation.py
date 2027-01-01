@@ -27,7 +27,7 @@ def run():
                 archive = Path(tmp) / "a.kpa"
                 out = Path(tmp) / "output"
                 stats = json.loads(subprocess.check_output(
-                    [*cli, "compress", src, archive, "--profile", profile]))
+                    [*cli, "compress", src, archive, "--format", "KPA5", "--profile", profile]))
                 subprocess.run([*cli, "decompress", archive, out], check=True, stdout=subprocess.DEVNULL)
                 verify(src, out, meta["sha256"])
                 parts = stats["parts"]

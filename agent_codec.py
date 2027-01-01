@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compress with KPA5 by default. Resolve each archive by its four-byte signature."""
+"""Use KPA9 for long texts and KPA5 for files up to 400,000 bytes. Decode by signature."""
 import argparse
 import json
 import os
@@ -8,14 +8,16 @@ import struct
 import sys
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT = "KPA5"
+DEFAULT = "KPA9"
+SHORT_LIMIT = 400_000
 ENCODE = {
     "KPA1": ("legacy/kpa1/agent_codec.py", "compress"),
     "KPA2": ("legacy/kpa2/codec2.py", "compress"),
     "KPB2": ("legacy/kpa2/compress_large.py",),
     "KPA3": ("legacy/kpa3/encode.py",),
     "KPA4": ("legacy/kpa4/encode.py",),
-    "KPA5": ("src/encode.py",),
+    "KPA5": ("legacy/kpa5/encode.py",),
+    "KPA9": ("src/encode.py",),
 }
 DECODE = {
     "KPA1": ("legacy/kpa1/agent_codec.py", "decompress"),
@@ -23,9 +25,12 @@ DECODE = {
     "KPB2": ("legacy/kpa2/decode_large.py",),
     "KPA3": ("legacy/kpa3/unpack.py",),
     "KPA4": ("legacy/kpa4/decode.py",),
-    "KPA5": ("src/decode.py",),
+    "KPA5": ("legacy/kpa5/decode.py",),
+    "KPA9": ("src/decode.py",),
 }
-FORMATS = {k: k for k in DECODE}
+# KPA9 retains the original KOLM v1 wire format and archive digests.
+FORMATS = {k: k for k in DECODE if k != "KPA9"}
+FORMATS["KOLM"] = "KPA9"
 FORMATS.update(KPG3="KPA3", K5RT="KPA5", K5LP="KPA5", K5MC="KPA5")
 
 
@@ -47,6 +52,14 @@ def inspect(path, magic, version):
             return h.size, h.unpack(stream.read(h.size))
 
     info = {"version": version, "magic": magic, "archive_bytes": length}
+    if version == "KPA9":
+        sys.path.insert(0, str(ROOT / "src"))
+        from framing import open_checked
+        record, _, _ = open_checked(path)
+        info.update(source_bytes=record["original_bytes"], sha256=record["sha256"],
+                    parts_bytes=record["parts"], model=record["model"], tokens=record["tokens"],
+                    alphabet=record["alphabet"], order=record["order"], container_version=1)
+        return info
     if version in ("KPA1", "KPA2"):
         n, (_, raw, digest, tokens, alphabet, order, option, py, native, book, data) = header(">4sQ32sQHBBIIIQ")
         info.update(tokens=tokens, alphabet=alphabet, order=order)
@@ -108,13 +121,22 @@ def main():
     sub = cli.add_subparsers(dest="action", required=True)
     compress = sub.add_parser("compress", help="encode a text file")
     decompress = sub.add_parser("decompress", help="restore by signature, ignoring file extension")
-    show = sub.add_parser("inspect", help="show header metadata without decoding or validating the payload")
+    show = sub.add_parser("inspect", help="inspect archive metadata without executing the decoder")
     for parser in (compress, decompress, show):
         parser.add_argument("input", type=Path)
         if parser != show:
             parser.add_argument("output", type=Path)
-    compress.add_argument("--format", choices=tuple(ENCODE), type=str.upper, help="default KPA5")
+    compress.add_argument("--format", choices=tuple(ENCODE), type=str.upper, help="default KPA9 for long texts, KPA5 up to 400,000 bytes")
     compress.add_argument("--profile", choices=("auto", "model", "micro", "page", "repeat"), help="KPA5 only")
+    research = compress.add_argument_group("KPA9 per-file modeling")
+    research.add_argument("--quick", action="store_true", help="search a smaller candidate set")
+    research.add_argument("--minutes", type=float, help="soft search budget in minutes (default: unlimited)")
+    research.add_argument("--work-dir", type=Path, help="persist or resume a trusted search directory")
+    research.add_argument("--plan", type=Path, help="replay a local JSON search plan")
+    research.add_argument("--recipe", help="fixed tokenization and layout, requires --model")
+    research.add_argument("--model", help="fixed eight-field model, requires --recipe")
+    research.add_argument("--offline", action="store_true", help="restrict network access during verification")
+    decompress.add_argument("--offline", action="store_true", help="Linux socket filter for the KPA9 decoder")
     legacy = compress.add_argument_group("KPA1 options (select KPA1 if --format is omitted)")
     legacy.add_argument("--order", type=int, choices=range(5))
     legacy.add_argument("--all-context-updates", action="store_true")
@@ -128,20 +150,44 @@ def main():
             extra.append("--all-context-updates")
         if args.phrases is not None:
             extra.extend(["--phrases", str(args.phrases)])
-        version = args.format or ("KPA1" if extra else DEFAULT)
+        options = {"--work-dir": args.work_dir, "--plan": args.plan, "--minutes": args.minutes,
+                   "--recipe": args.recipe, "--model": args.model}
+        per_file = args.quick or args.offline or any(v is not None for v in options.values())
+        version = args.format
+        if not version:
+            if extra:
+                version = "KPA1"
+            elif args.profile or (not per_file and args.input.stat().st_size <= SHORT_LIMIT):
+                version = "KPA5"
+            else:
+                version = DEFAULT
         if extra and version != "KPA1":
             cli.error("legacy options require KPA1")
         if args.profile:
             if version != "KPA5":
                 cli.error("--profile requires KPA5")
             extra.extend(["--profile", args.profile])
+        if per_file and version != "KPA9":
+            cli.error("per-file search options require KPA9")
+        if version == "KPA9":
+            if args.input.stat().st_size <= SHORT_LIMIT:
+                cli.error("KPA9 requires more than 400,000 bytes. Omit --format or choose KPA5 for short files.")
+            if args.offline:
+                extra.append("--offline")
+            if args.quick:
+                extra.append("--quick")
+            for flag, value in options.items():
+                if value is not None:
+                    extra.extend([flag, str(value)])
         execute(ENCODE[version], args.input, args.output, extra)
     else:
         magic, version = identify(args.input)
         if args.action == "inspect":
             print(json.dumps(inspect(args.input, magic, version), indent=2))
         else:
-            execute(DECODE[version], args.input, args.output)
+            if args.offline and version != "KPA9":
+                cli.error("--offline requires a KPA9 archive")
+            execute(DECODE[version], args.input, args.output, ["--offline"] if args.offline else [])
 
 
 if __name__ == "__main__":

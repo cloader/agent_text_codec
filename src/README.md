@@ -1,46 +1,53 @@
-# KPA5
+# KPA9 逐文件建模
 
-根据文件结构和大小选择编码器。完整测试环境为小端 Linux x86-64、Python 3.12、NumPy 2.3、GCC 和 G++ 14.2。使用模型分支时，CPU 需要 AVX2、BMI、BMI2、LZCNT、POPCNT。
+同样是小说，《红楼梦》用 `elastic` 恢复折行，《西游记》用 `fusedindent` 同时处理缩进。选择的依据是完整归档大小。每份原文都单独训练，词表、预测结构和解码程序都存入自己的文件，解压时无需另一份样本。
 
-## 独立运行
+## 使用
 
-在 `src/` 目录中运行。输出路径须不存在。
+从仓库根目录运行。测试平台为小端 Linux x86-64、Python 3.11+ 和支持 C++17 的 G++，CPU 需支持 AVX2、BMI、BMI2、LZCNT、POPCNT。压缩需要 NumPy。解压使用 Python 标准库和 G++，在临时目录编译并运行归档中的程序，该目录要允许执行。可选的 `--offline` 还需 `libseccomp.so.2`。
 
-```sh
-python3 encode.py ../samples/nahan_pg27166.txt book.kpa5
-python3 -I -S decode.py book.kpa5 restored.txt
-cmp ../samples/nahan_pg27166.txt restored.txt
-```
-
-## 编码方式
-
-自动选择按表格从上到下判断。可用 `--profile` 显式选择，部分模式对长度或输入结构有要求。
-
-| 模式 | 标识 | 自动选择条件 | 编码方法 |
-|---|---|---|---|
-| repeat | K5RT | 至多 8 MiB，至少三个等宽十进制数满足等差规律，间隔文本完全相同。若原文不超过 65,536 B，还须小于短页方案 | 记录首尾、间隔和编号规则 |
-| page | K5LP | 其余不超过 32,768 B | 使用标准库 bzip2 保存字面内容，极短文本可能膨胀 |
-| micro | K5MC | 其余不超过 400,000 B 且不同码点不超过 65,535 | 按码点逆序建表，结合四阶上下文、逐级排除和自适应算术编码，需要 gcc |
-| model | KPA5 | 其余文本 | 学习相邻词组，按邻字分布建树，合并出现次数至多两次的单字，结合长距离匹配与整数向量预测。编码需要 NumPy 和 g++，解码只需 Python 与 g++ |
-
-输入上限为 192 MiB 和 6,400 万码点，model 的最终符号表限 65,536 项。按完整文件处理，实际内存与文本内容有关。
-
-## 归档结构
-
-micro 和 model 都使用 94 B 小端头，记录魔数、阶数或模式、编码、原文长度、符号数、四段长度、原文及主体 SHA-256。四段依次为经 zlib 压缩的 Python 源码、C 或 C++ 源码、字典，以及算术编码负载。micro 使用 64 位区间和 128 位中间量。model 将词长和树深各存为四位，解码时按遇见次序取回低频字。
-
-repeat 使用 70 B 头，附 Python 解码器和模板。page 使用 42 B 头，附 Python 解码器和字面负载。page 的头部只保存原文摘要和负载 CRC32 等信息，未记录原始长度，所以 `inspect` 的 `source_bytes` 为 `null`。这两个分支会复核本地解码源码压缩后的字节，需要兼容的 zlib 版本。
-
-## 从归档提取解码程序
+下面用《西游记》已选出的参数，重新从原文学习词表、生成程序并还原。输出文件必须是新路径。
 
 ```sh
-arc=../samples/archives/kpa5/nahan_pg27166.kpa5
-entry=$(python3 -I -S recover.py "$arc" extracted)
-python3 -I -S "$entry" "$arc" original.txt
-cmp ../samples/nahan_pg27166.txt original.txt
-python3 -B selftest.py
+python3 agent_codec.py compress samples/journey_to_the_west_pg23962.txt journey.kpa9 \
+  --recipe fusedindent --model 0-768-10-12-0-0-0-56 --offline
+python3 agent_codec.py inspect journey.kpa9
+python3 agent_codec.py decompress journey.kpa9 journey.txt --offline
+cmp samples/journey_to_the_west_pg23962.txt journey.txt
 ```
 
-`recover.py` 只提取与可信源码摘要相符的文件。解压不需要 AI、网络、原文、外部字典或 NumPy。使用干净的输出目录，未知归档应在隔离环境中处理。
+用自己的长文本时，省略上述两项模型参数。以下命令将进度和中间归档留在本机，重跑同一文件可复用。需要独立计时或比较不同搜索范围时请换新目录。
 
-[公开样本和归档](../samples/) · [实测与复现](../experiments/) · [返回项目首页](../)
+```sh
+python3 agent_codec.py compress book.txt book.kpa9 --work-dir work/book --minutes 10
+```
+
+| 参数 | 作用 |
+|---|---|
+| `--minutes N` | 软预算，单位分钟。默认 0 表示不限时。至少完成一个有效候选，已开始的试验会继续运行。 |
+| `--quick` | 缩小自动搜索范围。结果可能比完整搜索大。 |
+| `--plan plan.json` | 使用指定的候选列表。最小示例为 `{"initial":[["native","0-256-8-0-0-0-0-0"]]}`。 |
+| `--recipe R --model M` | 只重建一项候选。参数见[逐书实验](../experiments/kpa9-trials.csv)。 |
+| `--work-dir DIR` | 将词表、搜索记录和归档保留在可信目录。目录只供同一原文使用，搜索结果包含以往的有效候选。 |
+| `--offline` | 在解压和压缩后的验证阶段限制套接字调用。只适用于 KPA9。 |
+
+`--quick`、`--plan` 和固定模型互斥。固定模型不能使用正数时间预算。默认自动搜索可能耗时数小时，试验中额外设计的候选需要通过固定配置或试验清单复现。程序不按文件名或摘要选择预设胜者。
+
+## 范围与资源
+
+- KPA9 接收大于 400,000 B、至多 192 MiB 的 UTF-8 或可往返的 GB18030 文本。最多 64,000,000 个词元，符号表包含 2 至 65,536 个符号。极端输入可能不满足词元、字典或排版表限制。
+- 更小的输入由根目录入口自动交给 [KPA5](../legacy/kpa5/)。旧归档无需转换。实验只为长文本报告 KPA9 的成绩。
+- [实测记录](../experiments/)列出程序开销、解压时间和内存。候选搜索可能需要更多空间。工作目录会保留可逆数据，请勿公开私有实验目录。
+
+## 独立核验与源码
+
+KPA9 是实现版本，归档沿用 KOLM v1 的 50 B 外层头，扩展名不参与识别。压缩器为每个候选生成 Python 和 C++ 源码。常规读取时，[framing.py](framing.py) 会按本地模板重建预期源码并核对。以下第一条命令仅提取程序和载荷，第二条对仓库中的可信归档做独立解压并与原文比较。
+
+```sh
+python3 src/kpa_file.py extract journey.kpa9 work-inspect
+python3 experiments/independent.py --book 西游记
+```
+
+[独立核验脚本](../experiments/independent.py) 只使用固定摘要、公开头部、包内程序和负载，不导入本项目的编码器或解码模板。它默认开启 Linux 套接字过滤。该过滤没有隔离文件系统。请只运行来源可信的程序与归档。
+
+[候选设计与格式细节](MODELS.md) · [复现实验](../experiments/) · [项目首页](../)

@@ -1,0 +1,23 @@
+[
+  {
+    "dataset": "news_sports",
+    "source": "https://huggingface.co/datasets/Tongjilibo/THUCNews/resolve/ae77e363396e90b54cdaa9eafdbc5e102a3d4019/%E4%BD%93%E8%82%B2.jsonl",
+    "records": 38635,
+    "bytes": 115345481,
+    "rule": "original record text/content + two LF, first complete records until >=110 MiB"
+  },
+  {
+    "dataset": "news_tech",
+    "source": "https://huggingface.co/datasets/Tongjilibo/THUCNews/resolve/ae77e363396e90b54cdaa9eafdbc5e102a3d4019/%E7%A7%91%E6%8A%80.jsonl",
+    "records": 61953,
+    "bytes": 115346414,
+    "rule": "original record text/content + two LF, first complete records until >=110 MiB"
+  },
+  {
+    "dataset": "wiki_zh",
+    "source": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.zh/train-00002-of-00006.parquet",
+    "records": 129232,
+    "bytes": 115344001,
+    "rule": "original record text/content + two LF, first complete records until >=110 MiB"
+  }
+]

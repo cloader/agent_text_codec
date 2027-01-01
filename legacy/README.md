@@ -4,7 +4,8 @@
 
 | 编码格式 | 文件头 | 本版独立入口 | 用途 |
 |---|---|---|---|
-| [KPA5](../src/) | KPA5、K5MC、K5RT、K5LP | encode.py、decode.py | 按文本结构选择编码方式 |
+| [KPA9](../src/) | KOLM v1 | encode.py、decode.py | 长文本逐文件建模 |
+| [KPA5](kpa5/) | KPA5、K5MC、K5RT、K5LP | encode.py、decode.py | 按文本结构选择编码方式 |
 | [KPA4](kpa4/) | KPA4 | encode.py、decode.py | 词组、邻字分布与整数向量预测 |
 | [KPA3](kpa3/) | KPA3、KPG3 | encode.py、unpack.py | 连续上下文与长距离匹配 |
 | [KPB2](kpa2/#kpb2) | KPB2 | compress_large.py、decode_large.py | 大型 UTF-8 文件分块 |

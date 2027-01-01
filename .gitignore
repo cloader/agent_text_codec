@@ -17,3 +17,4 @@ my-*/
 /restored.txt
 /output.txt
 /legacy/*/restored.txt
+*.kolm

@@ -4,8 +4,9 @@
 *.c text eol=lf
 *.md text eol=lf
 *.json -text
-*.csv -text
+*.csv -text whitespace=cr-at-eol
 samples/*.txt -text
 *.kpa binary
 *.kpa4 binary
 *.kpa5 binary
+*.kpa9 binary

@@ -21,7 +21,7 @@ for path,meta in cases(ROOT/'samples'):
             t=Path(temp)
             source=t/'source.txt'
             source.write_bytes(raw)
-            for version,folder in [('KPA4',a.kpa4.resolve()),('KPA5',ROOT/'src')]:
+            for version,folder in [('KPA4',a.kpa4.resolve()),('KPA5',ROOT/'legacy/kpa5')]:
                 archive=t/(version+'.archive')
                 restored=t/(version+'.out')
                 result,c,crss=run([sys.executable,'-B',folder/'encode.py',source,archive])
